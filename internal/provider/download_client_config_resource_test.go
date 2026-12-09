@@ -56,5 +56,6 @@ func testAccDownloadClientConfigResourceConfig(redownload string) string {
 	resource "sonarr_download_client_config" "test" {
 		enable_completed_download_handling = true
 		auto_redownload_failed = %s
+		auto_redownload_failed_from_interactive_search = false
 	}`, redownload)
 }

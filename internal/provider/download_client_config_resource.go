@@ -35,10 +35,11 @@ type DownloadClientConfigResource struct {
 
 // DownloadClientConfig describes the download client config data model.
 type DownloadClientConfig struct {
-	DownloadClientWorkingFolders    types.String `tfsdk:"download_client_working_folders"`
-	ID                              types.Int64  `tfsdk:"id"`
-	EnableCompletedDownloadHandling types.Bool   `tfsdk:"enable_completed_download_handling"`
-	AutoRedownloadFailed            types.Bool   `tfsdk:"auto_redownload_failed"`
+	DownloadClientWorkingFolders              types.String `tfsdk:"download_client_working_folders"`
+	ID                                        types.Int64  `tfsdk:"id"`
+	EnableCompletedDownloadHandling           types.Bool   `tfsdk:"enable_completed_download_handling"`
+	AutoRedownloadFailed                      types.Bool   `tfsdk:"auto_redownload_failed"`
+	AutoRedownloadFailedFromInteractiveSearch types.Bool   `tfsdk:"auto_redownload_failed_from_interactive_search"`
 }
 
 func (r *DownloadClientConfigResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -62,6 +63,10 @@ func (r *DownloadClientConfigResource) Schema(_ context.Context, _ resource.Sche
 			},
 			"auto_redownload_failed": schema.BoolAttribute{
 				MarkdownDescription: "Auto Redownload Failed flag.",
+				Required:            true,
+			},
+			"auto_redownload_failed_from_interactive_search": schema.BoolAttribute{
+				MarkdownDescription: "Auto Redownload Failed From Interactive Search flag.",
 				Required:            true,
 			},
 			"download_client_working_folders": schema.StringAttribute{
@@ -172,6 +177,7 @@ func (r *DownloadClientConfigResource) ImportState(ctx context.Context, _ resour
 func (c *DownloadClientConfig) write(downloadClientConfig *sonarr.DownloadClientConfigResource) {
 	c.EnableCompletedDownloadHandling = types.BoolValue(downloadClientConfig.GetEnableCompletedDownloadHandling())
 	c.AutoRedownloadFailed = types.BoolValue(downloadClientConfig.GetAutoRedownloadFailed())
+	c.AutoRedownloadFailedFromInteractiveSearch = types.BoolValue(downloadClientConfig.GetAutoRedownloadFailedFromInteractiveSearch())
 	c.ID = types.Int64Value(int64(downloadClientConfig.GetId()))
 	c.DownloadClientWorkingFolders = types.StringValue(downloadClientConfig.GetDownloadClientWorkingFolders())
 }
@@ -180,6 +186,7 @@ func (c *DownloadClientConfig) read() *sonarr.DownloadClientConfigResource {
 	config := sonarr.NewDownloadClientConfigResource()
 	config.SetEnableCompletedDownloadHandling(c.EnableCompletedDownloadHandling.ValueBool())
 	config.SetAutoRedownloadFailed(c.AutoRedownloadFailed.ValueBool())
+	config.SetAutoRedownloadFailedFromInteractiveSearch(c.AutoRedownloadFailedFromInteractiveSearch.ValueBool())
 	config.SetId(int32(c.ID.ValueInt64()))
 	config.SetDownloadClientWorkingFolders(c.DownloadClientWorkingFolders.ValueString())
 
