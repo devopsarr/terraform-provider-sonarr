@@ -24,6 +24,7 @@ data "sonarr_download_client_config" "example" {
 ### Read-Only
 
 - `auto_redownload_failed` (Boolean) Auto Redownload Failed flag.
+- `auto_redownload_failed_from_interactive_search` (Boolean) Auto Redownload Failed From Interactive Search flag.
 - `download_client_working_folders` (String) Download Client Working Folders.
 - `enable_completed_download_handling` (Boolean) Enable Completed Download Handling flag.
 - `id` (Number) Download Client Config ID.
