@@ -17,8 +17,9 @@ For more information refer to [Download Client](https://wiki.servarr.com/sonarr/
 
 ```terraform
 resource "sonarr_download_client_config" "example" {
-  enable_completed_download_handling = true
-  auto_redownload_failed             = false
+  enable_completed_download_handling             = true
+  auto_redownload_failed                         = false
+  auto_redownload_failed_from_interactive_search = false
 }
 ```
 
@@ -28,6 +29,7 @@ resource "sonarr_download_client_config" "example" {
 ### Required
 
 - `auto_redownload_failed` (Boolean) Auto Redownload Failed flag.
+- `auto_redownload_failed_from_interactive_search` (Boolean) Auto Redownload Failed From Interactive Search flag.
 - `enable_completed_download_handling` (Boolean) Enable Completed Download Handling flag.
 
 ### Read-Only

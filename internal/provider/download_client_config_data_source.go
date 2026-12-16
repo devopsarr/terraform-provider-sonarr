@@ -46,6 +46,10 @@ func (d *DownloadClientConfigDataSource) Schema(_ context.Context, _ datasource.
 				MarkdownDescription: "Auto Redownload Failed flag.",
 				Computed:            true,
 			},
+			"auto_redownload_failed_from_interactive_search": schema.BoolAttribute{
+				MarkdownDescription: "Auto Redownload Failed From Interactive Search flag.",
+				Computed:            true,
+			},
 			"download_client_working_folders": schema.StringAttribute{
 				MarkdownDescription: "Download Client Working Folders.",
 				Computed:            true,
