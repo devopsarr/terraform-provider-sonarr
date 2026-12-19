@@ -2,7 +2,7 @@
 version: "3.9"
 services:
   sonarr:
-    image: ghcr.io/hotio/sonarr:release-4.0.20.3014@sha256:4b7d2569dcae81bd29c558c2db68f3de46db3422f93f56645b1f4068084e1aa9
+    image: ghcr.io/hotio/sonarr:release-4.0.20.3014@sha256:91ddb9d29fa90b06f8fbded1f225a058eb07394140a09aa6b6a4f620ec09cd2f
     container_name: sonarr
     depends_on:
       - transmission
