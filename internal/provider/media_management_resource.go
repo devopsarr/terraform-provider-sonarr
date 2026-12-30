@@ -12,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -42,6 +43,7 @@ type MediaManagement struct {
 	RecycleBinPath            types.String `tfsdk:"recycle_bin_path"`
 	FileDate                  types.String `tfsdk:"file_date"`
 	ExtraFileExtensions       types.String `tfsdk:"extra_file_extensions"`
+	UserRejectedExtensions    types.String `tfsdk:"user_rejected_extensions"`
 	EpisodeTitleRequired      types.String `tfsdk:"episode_title_required"`
 	DownloadPropersRepacks    types.String `tfsdk:"download_propers_repacks"`
 	ChownGroup                types.String `tfsdk:"chown_group"`
@@ -138,6 +140,14 @@ func (r *MediaManagementResource) Schema(_ context.Context, _ resource.SchemaReq
 			"extra_file_extensions": schema.StringAttribute{
 				MarkdownDescription: "Comma separated list of extra files to import (.nfo will be imported as .nfo-orig).",
 				Required:            true,
+			},
+			"user_rejected_extensions": schema.StringAttribute{
+				MarkdownDescription: "Comma separated list of file extensions to reject when importing.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
 			},
 			"file_date": schema.StringAttribute{
 				MarkdownDescription: "Define the file date modification. valid inputs are: 'none', 'localAirDate, and 'utcAirDate'.",
@@ -275,6 +285,7 @@ func (m *MediaManagement) write(mediaMgt *sonarr.MediaManagementConfigResource) 
 	m.DownloadPropersRepacks = types.StringValue(string(mediaMgt.GetDownloadPropersAndRepacks()))
 	m.EpisodeTitleRequired = types.StringValue(string(mediaMgt.GetEpisodeTitleRequired()))
 	m.ExtraFileExtensions = types.StringValue(mediaMgt.GetExtraFileExtensions())
+	m.UserRejectedExtensions = types.StringValue(mediaMgt.GetUserRejectedExtensions())
 	m.FileDate = types.StringValue(string(mediaMgt.GetFileDate()))
 	m.RecycleBinPath = types.StringValue(mediaMgt.GetRecycleBin())
 	m.RescanAfterRefresh = types.StringValue(string(mediaMgt.GetRescanAfterRefresh()))
@@ -298,6 +309,9 @@ func (m *MediaManagement) read() *sonarr.MediaManagementConfigResource {
 	mediaMgt.SetDownloadPropersAndRepacks(sonarr.ProperDownloadTypes(m.DownloadPropersRepacks.ValueString()))
 	mediaMgt.SetEpisodeTitleRequired(sonarr.EpisodeTitleRequiredType(m.EpisodeTitleRequired.ValueString()))
 	mediaMgt.SetExtraFileExtensions(m.ExtraFileExtensions.ValueString())
+	if !m.UserRejectedExtensions.IsUnknown() && !m.UserRejectedExtensions.IsNull() {
+		mediaMgt.SetUserRejectedExtensions(m.UserRejectedExtensions.ValueString())
+	}
 	mediaMgt.SetFileDate(sonarr.FileDateType(m.FileDate.ValueString()))
 	mediaMgt.SetRecycleBin(m.RecycleBinPath.ValueString())
 	mediaMgt.SetRescanAfterRefresh(sonarr.RescanAfterRefreshType(m.RescanAfterRefresh.ValueString()))
