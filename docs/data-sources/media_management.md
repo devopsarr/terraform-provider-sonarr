@@ -42,3 +42,4 @@ data "sonarr_media_management" "example" {
 - `set_permissions` (Boolean) Set permission for imported files.
 - `skip_free_space_check` (Boolean) Skip free space check before importing.
 - `unmonitor_previous_episodes` (Boolean) Unmonitor deleted files.
+- `user_rejected_extensions` (String) Comma separated list of file extensions to reject when importing.

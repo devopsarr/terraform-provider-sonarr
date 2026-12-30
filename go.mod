@@ -88,3 +88,5 @@ require (
 	gopkg.in/yaml.v2 v2.3.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
+
+replace github.com/devopsarr/sonarr-go => github.com/jhogendorn/sonarr-go v1.1.4-0.20261230065129-0b8e9207fa0d

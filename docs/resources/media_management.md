@@ -32,6 +32,7 @@ resource "sonarr_media_management" "example" {
   download_propers_repacks    = "preferAndUpgrade"
   episode_title_required      = "always"
   extra_file_extensions       = "srt,info"
+  user_rejected_extensions    = ".exe,.bat"
   file_date                   = "none"
   recycle_bin_path            = "/bin"
   rescan_after_refresh        = "always"
@@ -61,6 +62,10 @@ resource "sonarr_media_management" "example" {
 - `set_permissions` (Boolean) Set permission for imported files.
 - `skip_free_space_check` (Boolean) Skip free space check before importing.
 - `unmonitor_previous_episodes` (Boolean) Unmonitor deleted files.
+
+### Optional
+
+- `user_rejected_extensions` (String) Comma separated list of file extensions to reject when importing.
 
 ### Read-Only
 

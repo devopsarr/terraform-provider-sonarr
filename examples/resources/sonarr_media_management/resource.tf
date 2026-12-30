@@ -14,6 +14,7 @@ resource "sonarr_media_management" "example" {
   download_propers_repacks    = "preferAndUpgrade"
   episode_title_required      = "always"
   extra_file_extensions       = "srt,info"
+  user_rejected_extensions    = ".exe,.bat"
   file_date                   = "none"
   recycle_bin_path            = "/bin"
   rescan_after_refresh        = "always"
