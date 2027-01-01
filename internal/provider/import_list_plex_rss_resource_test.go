@@ -26,6 +26,7 @@ func TestAccImportListPlexRSSResource(t *testing.T) {
 				Config:    testAccImportListPlexRSSResourceConfig("resourcePlexRSSTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_plex_rss.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_plex_rss.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_plex_rss.test", "id"),
 				),
 			},
@@ -39,6 +40,7 @@ func TestAccImportListPlexRSSResource(t *testing.T) {
 				Config: testAccImportListPlexRSSResourceConfig("resourcePlexRSSTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_plex_rss.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_plex_rss.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -57,6 +59,7 @@ func testAccImportListPlexRSSResourceConfig(name, folder string) string {
 
 	resource "sonarr_import_list_plex_rss" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -65,5 +68,5 @@ func testAccImportListPlexRSSResourceConfig(name, folder string) string {
 		name = "%s"
 		url = "https://app.plex.tv/desktop/#!/settings/watchlist"
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }

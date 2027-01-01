@@ -26,6 +26,7 @@ func TestAccImportListImdbResource(t *testing.T) {
 				Config:    testAccImportListImdbResourceConfig("resourceImdbTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_imdb.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_imdb.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_imdb.test", "id"),
 				),
 			},
@@ -39,6 +40,7 @@ func TestAccImportListImdbResource(t *testing.T) {
 				Config: testAccImportListImdbResourceConfig("resourceImdbTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_imdb.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_imdb.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -57,6 +59,7 @@ func testAccImportListImdbResourceConfig(name, folder string) string {
 
 	resource "sonarr_import_list_imdb" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -65,5 +68,5 @@ func testAccImportListImdbResourceConfig(name, folder string) string {
 		name = "%s"
 		list_id = "ls12345678"
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }

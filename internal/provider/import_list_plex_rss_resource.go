@@ -42,32 +42,34 @@ type ImportListPlexRSSResource struct {
 
 // ImportListPlexRSS describes the import list data model.
 type ImportListPlexRSS struct {
-	Tags               types.Set    `tfsdk:"tags"`
-	Name               types.String `tfsdk:"name"`
-	ShouldMonitor      types.String `tfsdk:"should_monitor"`
-	RootFolderPath     types.String `tfsdk:"root_folder_path"`
-	SeriesType         types.String `tfsdk:"series_type"`
-	URL                types.String `tfsdk:"url"`
-	QualityProfileID   types.Int64  `tfsdk:"quality_profile_id"`
-	ID                 types.Int64  `tfsdk:"id"`
-	EnableAutomaticAdd types.Bool   `tfsdk:"enable_automatic_add"`
-	SeasonFolder       types.Bool   `tfsdk:"season_folder"`
+	Tags                     types.Set    `tfsdk:"tags"`
+	Name                     types.String `tfsdk:"name"`
+	ShouldMonitor            types.String `tfsdk:"should_monitor"`
+	RootFolderPath           types.String `tfsdk:"root_folder_path"`
+	SeriesType               types.String `tfsdk:"series_type"`
+	URL                      types.String `tfsdk:"url"`
+	QualityProfileID         types.Int64  `tfsdk:"quality_profile_id"`
+	ID                       types.Int64  `tfsdk:"id"`
+	EnableAutomaticAdd       types.Bool   `tfsdk:"enable_automatic_add"`
+	SearchForMissingEpisodes types.Bool   `tfsdk:"search_for_missing_episodes"`
+	SeasonFolder             types.Bool   `tfsdk:"season_folder"`
 }
 
 func (i ImportListPlexRSS) toImportList() *ImportList {
 	return &ImportList{
-		Tags:               i.Tags,
-		Name:               i.Name,
-		ShouldMonitor:      i.ShouldMonitor,
-		RootFolderPath:     i.RootFolderPath,
-		SeriesType:         i.SeriesType,
-		URL:                i.URL,
-		QualityProfileID:   i.QualityProfileID,
-		ID:                 i.ID,
-		EnableAutomaticAdd: i.EnableAutomaticAdd,
-		SeasonFolder:       i.SeasonFolder,
-		ConfigContract:     types.StringValue(importListPlexRSSConfigContract),
-		Implementation:     types.StringValue(importListPlexRSSImplementation),
+		Tags:                     i.Tags,
+		Name:                     i.Name,
+		ShouldMonitor:            i.ShouldMonitor,
+		RootFolderPath:           i.RootFolderPath,
+		SeriesType:               i.SeriesType,
+		URL:                      i.URL,
+		QualityProfileID:         i.QualityProfileID,
+		ID:                       i.ID,
+		EnableAutomaticAdd:       i.EnableAutomaticAdd,
+		SearchForMissingEpisodes: i.SearchForMissingEpisodes,
+		SeasonFolder:             i.SeasonFolder,
+		ConfigContract:           types.StringValue(importListPlexRSSConfigContract),
+		Implementation:           types.StringValue(importListPlexRSSImplementation),
 	}
 }
 
@@ -81,6 +83,7 @@ func (i *ImportListPlexRSS) fromImportList(importList *ImportList) {
 	i.QualityProfileID = importList.QualityProfileID
 	i.ID = importList.ID
 	i.EnableAutomaticAdd = importList.EnableAutomaticAdd
+	i.SearchForMissingEpisodes = importList.SearchForMissingEpisodes
 	i.SeasonFolder = importList.SeasonFolder
 }
 
@@ -95,6 +98,11 @@ func (r *ImportListPlexRSSResource) Schema(_ context.Context, _ resource.SchemaR
 			"enable_automatic_add": schema.BoolAttribute{
 				MarkdownDescription: "Enable automatic add flag.",
 				Required:            true,
+			},
+			"search_for_missing_episodes": schema.BoolAttribute{
+				MarkdownDescription: "Search for missing episodes flag.",
+				Optional:            true,
+				Computed:            true,
 			},
 			"season_folder": schema.BoolAttribute{
 				MarkdownDescription: "Season folder flag.",

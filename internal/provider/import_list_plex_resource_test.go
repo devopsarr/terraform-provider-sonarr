@@ -26,6 +26,7 @@ func TestAccImportListPlexResource(t *testing.T) {
 				Config:    testAccImportListPlexResourceConfig("resourcePlexTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_plex.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_plex.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_plex.test", "id"),
 				),
 			},
@@ -39,6 +40,7 @@ func TestAccImportListPlexResource(t *testing.T) {
 				Config: testAccImportListPlexResourceConfig("resourcePlexTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_plex.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_plex.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -57,6 +59,7 @@ func testAccImportListPlexResourceConfig(name, folder string) string {
 
 	resource "sonarr_import_list_plex" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -65,5 +68,5 @@ func testAccImportListPlexResourceConfig(name, folder string) string {
 		name = "%s"
 		access_token = "Token"
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }

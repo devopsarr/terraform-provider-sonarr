@@ -17,15 +17,16 @@ For more information refer to [Import List](https://wiki.servarr.com/sonarr/sett
 
 ```terraform
 resource "sonarr_import_list_popular" "example" {
-  name                 = "Example"
-  enable_automatic_add = true
-  season_folder        = true
-  should_monitor       = "all"
-  series_type          = "standard"
-  root_folder_path     = sonarr_root_folder.example.path
-  quality_profile_id   = 1
-  access_token         = "Token"
-  trakt_list_type      = 0
+  name                        = "Example"
+  enable_automatic_add        = true
+  search_for_missing_episodes = true
+  season_folder               = true
+  should_monitor              = "all"
+  series_type                 = "standard"
+  root_folder_path            = sonarr_root_folder.example.path
+  quality_profile_id          = 1
+  access_token                = "Token"
+  trakt_list_type             = 0
 }
 ```
 
@@ -52,6 +53,7 @@ resource "sonarr_import_list_popular" "example" {
 - `limit` (Number) Limit.
 - `rating` (String) Rating.
 - `refresh_token` (String, Sensitive) Refresh token.
+- `search_for_missing_episodes` (Boolean) Search for missing episodes flag.
 - `tags` (Set of Number) List of associated tags.
 - `trakt_additional_parameters` (String) Trakt additional parameters.
 - `years` (String) Years.

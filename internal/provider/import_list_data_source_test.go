@@ -31,7 +31,8 @@ func TestAccImportListDataSource(t *testing.T) {
 				Config:    testAccImportListResourceConfig("importListDataTest", "false") + testAccImportListDataSourceConfig("sonarr_import_list.test.name"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttrSet("data.sonarr_import_list.test", "id"),
-					resource.TestCheckResourceAttr("data.sonarr_import_list.test", "should_monitor", "all")),
+					resource.TestCheckResourceAttr("data.sonarr_import_list.test", "should_monitor", "all"),
+					resource.TestCheckResourceAttr("data.sonarr_import_list.test", "search_for_missing_episodes", "false")),
 			},
 		},
 	})

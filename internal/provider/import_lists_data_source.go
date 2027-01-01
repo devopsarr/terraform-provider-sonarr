@@ -55,6 +55,10 @@ func (d *ImportListsDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 							MarkdownDescription: "Enable automatic add flag.",
 							Computed:            true,
 						},
+						"search_for_missing_episodes": schema.BoolAttribute{
+							MarkdownDescription: "Search for missing episodes flag.",
+							Computed:            true,
+						},
 						"season_folder": schema.BoolAttribute{
 							MarkdownDescription: "Season folder flag.",
 							Computed:            true,
