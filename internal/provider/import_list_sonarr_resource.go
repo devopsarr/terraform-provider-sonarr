@@ -42,40 +42,42 @@ type ImportListSonarrResource struct {
 
 // ImportListSonarr describes the import list data model.
 type ImportListSonarr struct {
-	Tags               types.Set    `tfsdk:"tags"`
-	LanguageProfileIDs types.Set    `tfsdk:"language_profile_ids"`
-	ProfileIDs         types.Set    `tfsdk:"quality_profile_ids"`
-	TagIDs             types.Set    `tfsdk:"tag_ids"`
-	Name               types.String `tfsdk:"name"`
-	ShouldMonitor      types.String `tfsdk:"should_monitor"`
-	RootFolderPath     types.String `tfsdk:"root_folder_path"`
-	SeriesType         types.String `tfsdk:"series_type"`
-	BaseURL            types.String `tfsdk:"base_url"`
-	APIKey             types.String `tfsdk:"api_key"`
-	QualityProfileID   types.Int64  `tfsdk:"quality_profile_id"`
-	ID                 types.Int64  `tfsdk:"id"`
-	EnableAutomaticAdd types.Bool   `tfsdk:"enable_automatic_add"`
-	SeasonFolder       types.Bool   `tfsdk:"season_folder"`
+	Tags                     types.Set    `tfsdk:"tags"`
+	LanguageProfileIDs       types.Set    `tfsdk:"language_profile_ids"`
+	ProfileIDs               types.Set    `tfsdk:"quality_profile_ids"`
+	TagIDs                   types.Set    `tfsdk:"tag_ids"`
+	Name                     types.String `tfsdk:"name"`
+	ShouldMonitor            types.String `tfsdk:"should_monitor"`
+	RootFolderPath           types.String `tfsdk:"root_folder_path"`
+	SeriesType               types.String `tfsdk:"series_type"`
+	BaseURL                  types.String `tfsdk:"base_url"`
+	APIKey                   types.String `tfsdk:"api_key"`
+	QualityProfileID         types.Int64  `tfsdk:"quality_profile_id"`
+	ID                       types.Int64  `tfsdk:"id"`
+	EnableAutomaticAdd       types.Bool   `tfsdk:"enable_automatic_add"`
+	SearchForMissingEpisodes types.Bool   `tfsdk:"search_for_missing_episodes"`
+	SeasonFolder             types.Bool   `tfsdk:"season_folder"`
 }
 
 func (i ImportListSonarr) toImportList() *ImportList {
 	return &ImportList{
-		Tags:               i.Tags,
-		LanguageProfileIDs: i.LanguageProfileIDs,
-		ProfileIDs:         i.ProfileIDs,
-		TagIDs:             i.TagIDs,
-		Name:               i.Name,
-		ShouldMonitor:      i.ShouldMonitor,
-		RootFolderPath:     i.RootFolderPath,
-		SeriesType:         i.SeriesType,
-		BaseURL:            i.BaseURL,
-		APIKey:             i.APIKey,
-		QualityProfileID:   i.QualityProfileID,
-		ID:                 i.ID,
-		EnableAutomaticAdd: i.EnableAutomaticAdd,
-		SeasonFolder:       i.SeasonFolder,
-		ConfigContract:     types.StringValue(importListSonarrConfigContract),
-		Implementation:     types.StringValue(importListSonarrImplementation),
+		Tags:                     i.Tags,
+		LanguageProfileIDs:       i.LanguageProfileIDs,
+		ProfileIDs:               i.ProfileIDs,
+		TagIDs:                   i.TagIDs,
+		Name:                     i.Name,
+		ShouldMonitor:            i.ShouldMonitor,
+		RootFolderPath:           i.RootFolderPath,
+		SeriesType:               i.SeriesType,
+		BaseURL:                  i.BaseURL,
+		APIKey:                   i.APIKey,
+		QualityProfileID:         i.QualityProfileID,
+		ID:                       i.ID,
+		EnableAutomaticAdd:       i.EnableAutomaticAdd,
+		SearchForMissingEpisodes: i.SearchForMissingEpisodes,
+		SeasonFolder:             i.SeasonFolder,
+		ConfigContract:           types.StringValue(importListSonarrConfigContract),
+		Implementation:           types.StringValue(importListSonarrImplementation),
 	}
 }
 
@@ -93,6 +95,7 @@ func (i *ImportListSonarr) fromImportList(importList *ImportList) {
 	i.QualityProfileID = importList.QualityProfileID
 	i.ID = importList.ID
 	i.EnableAutomaticAdd = importList.EnableAutomaticAdd
+	i.SearchForMissingEpisodes = importList.SearchForMissingEpisodes
 	i.SeasonFolder = importList.SeasonFolder
 }
 
@@ -107,6 +110,11 @@ func (r *ImportListSonarrResource) Schema(_ context.Context, _ resource.SchemaRe
 			"enable_automatic_add": schema.BoolAttribute{
 				MarkdownDescription: "Enable automatic add flag.",
 				Required:            true,
+			},
+			"search_for_missing_episodes": schema.BoolAttribute{
+				MarkdownDescription: "Search for missing episodes flag.",
+				Optional:            true,
+				Computed:            true,
 			},
 			"season_folder": schema.BoolAttribute{
 				MarkdownDescription: "Season folder flag.",

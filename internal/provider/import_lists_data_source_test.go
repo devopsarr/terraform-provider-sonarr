@@ -28,7 +28,10 @@ func TestAccImportListsDataSource(t *testing.T) {
 			{
 				Config: testAccImportListsDataSourceConfig,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckTypeSetElemNestedAttrs("data.sonarr_import_lists.test", "import_lists.*", map[string]string{"base_url": "http://127.0.0.1:8989"}),
+					resource.TestCheckTypeSetElemNestedAttrs("data.sonarr_import_lists.test", "import_lists.*", map[string]string{
+						"base_url":                    "http://127.0.0.1:8989",
+						"search_for_missing_episodes": "false",
+					}),
 				),
 			},
 		},

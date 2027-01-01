@@ -73,6 +73,7 @@ type ImportList struct {
 	TraktListType             types.Int64  `tfsdk:"trakt_list_type"`
 	ListType                  types.Int64  `tfsdk:"list_type"`
 	EnableAutomaticAdd        types.Bool   `tfsdk:"enable_automatic_add"`
+	SearchForMissingEpisodes  types.Bool   `tfsdk:"search_for_missing_episodes"`
 	SeasonFolder              types.Bool   `tfsdk:"season_folder"`
 }
 
@@ -109,6 +110,7 @@ func (i ImportList) getType() attr.Type {
 			"trakt_list_type":             types.Int64Type,
 			"list_type":                   types.Int64Type,
 			"enable_automatic_add":        types.BoolType,
+			"search_for_missing_episodes": types.BoolType,
 			"season_folder":               types.BoolType,
 		})
 }
@@ -123,6 +125,11 @@ func (r *ImportListResource) Schema(_ context.Context, _ resource.SchemaRequest,
 		Attributes: map[string]schema.Attribute{
 			"enable_automatic_add": schema.BoolAttribute{
 				MarkdownDescription: "Enable automatic add flag.",
+				Optional:            true,
+				Computed:            true,
+			},
+			"search_for_missing_episodes": schema.BoolAttribute{
+				MarkdownDescription: "Search for missing episodes flag.",
 				Optional:            true,
 				Computed:            true,
 			},
@@ -419,6 +426,7 @@ func (i *ImportList) write(ctx context.Context, importList *sonarr.ImportListRes
 	diags.Append(localDiag...)
 
 	i.EnableAutomaticAdd = types.BoolValue(importList.GetEnableAutomaticAdd())
+	i.SearchForMissingEpisodes = types.BoolValue(importList.GetSearchForMissingEpisodes())
 	i.SeasonFolder = types.BoolValue(importList.GetSeasonFolder())
 	i.QualityProfileID = types.Int64Value(int64(importList.GetQualityProfileId()))
 	i.ID = types.Int64Value(int64(importList.GetId()))
@@ -448,6 +456,10 @@ func (i *ImportList) read(ctx context.Context, diags *diag.Diagnostics) *sonarr.
 	list.SetName(i.Name.ValueString())
 	diags.Append(i.Tags.ElementsAs(ctx, &list.Tags, true)...)
 	list.SetFields(helpers.ReadFields(ctx, i, importListFields))
+
+	if !i.SearchForMissingEpisodes.IsNull() && !i.SearchForMissingEpisodes.IsUnknown() {
+		list.SetSearchForMissingEpisodes(i.SearchForMissingEpisodes.ValueBool())
+	}
 
 	return list
 }

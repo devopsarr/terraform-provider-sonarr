@@ -48,6 +48,7 @@ data "sonarr_import_list" "example" {
 - `rating` (String) Rating.
 - `refresh_token` (String, Sensitive) Refresh token.
 - `root_folder_path` (String) Root folder path.
+- `search_for_missing_episodes` (Boolean) Search for missing episodes flag.
 - `season_folder` (Boolean) Season folder flag.
 - `series_type` (String) Series type.
 - `should_monitor` (String) Should monitor.

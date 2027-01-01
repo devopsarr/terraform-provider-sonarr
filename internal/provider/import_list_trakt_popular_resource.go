@@ -61,6 +61,7 @@ type ImportListTraktPopular struct {
 	Limit                     types.Int64  `tfsdk:"limit"`
 	TraktListType             types.Int64  `tfsdk:"trakt_list_type"`
 	EnableAutomaticAdd        types.Bool   `tfsdk:"enable_automatic_add"`
+	SearchForMissingEpisodes  types.Bool   `tfsdk:"search_for_missing_episodes"`
 	SeasonFolder              types.Bool   `tfsdk:"season_folder"`
 }
 
@@ -84,6 +85,7 @@ func (i ImportListTraktPopular) toImportList() *ImportList {
 		QualityProfileID:          i.QualityProfileID,
 		ID:                        i.ID,
 		EnableAutomaticAdd:        i.EnableAutomaticAdd,
+		SearchForMissingEpisodes:  i.SearchForMissingEpisodes,
 		SeasonFolder:              i.SeasonFolder,
 		ConfigContract:            types.StringValue(importListTraktPopularConfigContract),
 		Implementation:            types.StringValue(importListTraktPopularImplementation),
@@ -109,6 +111,7 @@ func (i *ImportListTraktPopular) fromImportList(importList *ImportList) {
 	i.QualityProfileID = importList.QualityProfileID
 	i.ID = importList.ID
 	i.EnableAutomaticAdd = importList.EnableAutomaticAdd
+	i.SearchForMissingEpisodes = importList.SearchForMissingEpisodes
 	i.SeasonFolder = importList.SeasonFolder
 }
 
@@ -123,6 +126,11 @@ func (r *ImportListTraktPopularResource) Schema(_ context.Context, _ resource.Sc
 			"enable_automatic_add": schema.BoolAttribute{
 				MarkdownDescription: "Enable automatic add flag.",
 				Required:            true,
+			},
+			"search_for_missing_episodes": schema.BoolAttribute{
+				MarkdownDescription: "Search for missing episodes flag.",
+				Optional:            true,
+				Computed:            true,
 			},
 			"season_folder": schema.BoolAttribute{
 				MarkdownDescription: "Season folder flag.",

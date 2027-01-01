@@ -29,6 +29,7 @@ func TestAccImportListCustomResource(t *testing.T) {
 				Config:    testAccImportListCustomResourceConfig("resourceCustomTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_custom.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_custom.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_custom.test", "id"),
 				),
 			},
@@ -42,6 +43,7 @@ func TestAccImportListCustomResource(t *testing.T) {
 				Config: testAccImportListCustomResourceConfig("resourceCustomTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_custom.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_custom.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -60,6 +62,7 @@ func testAccImportListCustomResourceConfig(name, folder string) string {
 
 	resource "sonarr_import_list_custom" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -68,7 +71,7 @@ func testAccImportListCustomResourceConfig(name, folder string) string {
 		name = "%s"
 		base_url = "localhost"
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }
 
 //nolint:paralleltest // deletes an object outside Terraform, a parallel test could otherwise take over its freed ID

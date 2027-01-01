@@ -26,6 +26,7 @@ func TestAccImportListTraktPopularResource(t *testing.T) {
 				Config:    testAccImportListTraktPopularResourceConfig("resourceTraktPopularTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_trakt_popular.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_trakt_popular.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_trakt_popular.test", "id"),
 				),
 			},
@@ -39,6 +40,7 @@ func TestAccImportListTraktPopularResource(t *testing.T) {
 				Config: testAccImportListTraktPopularResourceConfig("resourceTraktPopularTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_trakt_popular.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_trakt_popular.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -56,6 +58,7 @@ func testAccImportListTraktPopularResourceConfig(name, folder string) string {
 	return fmt.Sprintf(`
 	resource "sonarr_import_list_trakt_popular" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -66,5 +69,5 @@ func testAccImportListTraktPopularResourceConfig(name, folder string) string {
 		trakt_list_type = 0
 		limit = 100
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }

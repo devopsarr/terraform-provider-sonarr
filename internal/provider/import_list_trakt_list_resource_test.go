@@ -26,6 +26,7 @@ func TestAccImportListTraktListResource(t *testing.T) {
 				Config:    testAccImportListTraktListResourceConfig("resourceTraktListTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_trakt_list.test", "season_folder", "false"),
+					resource.TestCheckResourceAttr("sonarr_import_list_trakt_list.test", "search_for_missing_episodes", "false"),
 					resource.TestCheckResourceAttrSet("sonarr_import_list_trakt_list.test", "id"),
 				),
 			},
@@ -39,6 +40,7 @@ func TestAccImportListTraktListResource(t *testing.T) {
 				Config: testAccImportListTraktListResourceConfig("resourceTraktListTest", "true"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("sonarr_import_list_trakt_list.test", "season_folder", "true"),
+					resource.TestCheckResourceAttr("sonarr_import_list_trakt_list.test", "search_for_missing_episodes", "true"),
 				),
 			},
 			// ImportState testing
@@ -56,6 +58,7 @@ func testAccImportListTraktListResourceConfig(name, folder string) string {
 	return fmt.Sprintf(`
 	resource "sonarr_import_list_trakt_list" "test" {
 		enable_automatic_add = false
+		search_for_missing_episodes = %s
 		season_folder = %s
 		should_monitor = "all"
 		series_type = "standard"
@@ -67,5 +70,5 @@ func testAccImportListTraktListResourceConfig(name, folder string) string {
 		listname = "test"
 		limit = 100
 		tags = []
-	}`, folder, name)
+	}`, folder, folder, name)
 }

@@ -17,19 +17,20 @@ For more information refer to [Import List](https://wiki.servarr.com/sonarr/sett
 
 ```terraform
 resource "sonarr_import_list" "example" {
-  enable_automatic_add = true
-  season_folder        = true
-  should_monitor       = "all"
-  series_type          = "standard"
-  root_folder_path     = sonarr_root_folder.example.path
-  quality_profile_id   = sonarr_quality_profile.example.id
-  language_profile_id  = sonarr_language_profile.example.id
-  name                 = "Example"
-  implementation       = "SonarrImport"
-  config_contract      = "SonarrSettings"
-  base_url             = "http://127.0.0.1:8989"
-  api_key              = "APIKey"
-  tags                 = [1, 2]
+  enable_automatic_add        = true
+  search_for_missing_episodes = true
+  season_folder               = true
+  should_monitor              = "all"
+  series_type                 = "standard"
+  root_folder_path            = sonarr_root_folder.example.path
+  quality_profile_id          = sonarr_quality_profile.example.id
+  language_profile_id         = sonarr_language_profile.example.id
+  name                        = "Example"
+  implementation              = "SonarrImport"
+  config_contract             = "SonarrSettings"
+  base_url                    = "http://127.0.0.1:8989"
+  api_key                     = "APIKey"
+  tags                        = [1, 2]
 }
 ```
 
@@ -62,6 +63,7 @@ resource "sonarr_import_list" "example" {
 - `rating` (String) Rating.
 - `refresh_token` (String, Sensitive) Refresh token.
 - `root_folder_path` (String) Root folder path.
+- `search_for_missing_episodes` (Boolean) Search for missing episodes flag.
 - `season_folder` (Boolean) Season folder flag.
 - `should_monitor` (String) Should monitor.
 - `tag_ids` (Set of Number) Tag IDs.
